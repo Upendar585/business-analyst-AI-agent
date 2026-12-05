@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Business Intelligence Assistant</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101c3a;
+            --navy-light: #1c2d55;
+            --primary: #4169e1;
+            --primary-dark: #3154c8;
+            --surface: #ffffff;
+            --page: #f4f7fc;
+            --text: #18233b;
+            --muted: #718096;
+            --border: #e7ecf4;
+            --shadow: 0 10px 30px rgba(24, 39, 75, .055);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background: var(--page);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(110deg, var(--navy), #1b3262);
+            min-height: 72px;
+            box-shadow: 0 4px 18px rgba(16, 28, 58, .16);
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: 750;
+            letter-spacing: -.35px;
+            font-size: 1.08rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 12px;
+            color: white;
+            background: rgba(255,255,255,.14);
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .main-container {
+            max-width: 1280px;
+            margin-top: 38px;
+            margin-bottom: 64px;
+        }
+
+        .welcome-panel {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: .72rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .welcome-panel h2 {
+            color: var(--navy);
+            font-size: clamp(1.65rem, 3vw, 2.15rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 7px;
+        }
+
+        .welcome-panel p, .section-description {
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+
+        .upload-card, .result-card {
+            background: var(--surface);
+            padding: clamp(20px, 3vw, 29px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            margin-top: 22px;
+        }
+
+        .upload-card {
+            border-top: 3px solid var(--primary);
+        }
+
+        .upload-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .upload-icon {
+            flex: 0 0 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            color: var(--primary);
+            background: #edf2ff;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        h2, h4 { color: var(--navy); }
+
+        .result-card h4, .upload-card h4 {
+            color: var(--navy);
+            font-size: 1.12rem;
+            font-weight: 750;
+            letter-spacing: -.25px;
+            margin-bottom: 8px;
+        }
+
+        .result-card h5 {
+            font-size: .98rem;
+            font-weight: 750;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #f5f8ff, #edf3ff);
+            border: 1px solid #e3ebff;
+            padding: 21px;
+            border-radius: 15px;
+            text-align: left;
+            height: 100%;
+            min-height: 112px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(49, 84, 200, .09);
+        }
+
+        .stat-card p {
+            color: #66748d;
+            font-size: .84rem;
+            font-weight: 650;
+            margin-bottom: 9px;
+        }
+
+        .stat-number {
+            font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+            line-height: 1.2;
+            font-weight: 800;
+            color: #294fc1;
+            overflow-wrap: anywhere;
+            letter-spacing: -.7px;
+        }
+
+        .form-label {
+            color: #34415b;
+            font-weight: 650;
+            font-size: .9rem;
+        }
+
+        .form-control, .form-select {
+            min-height: 45px;
+            border-color: #dce3ef;
+            border-radius: 10px;
+            color: var(--text);
+            box-shadow: none !important;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #91aaf7;
+            box-shadow: 0 0 0 3px rgba(65, 105, 225, .12) !important;
+        }
+
+        input[type="file"] { padding: 9px 12px; }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 650;
+            padding: 10px 17px;
+            transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(65, 105, 225, .16);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: #15966c;
+            border-color: #15966c;
+        }
+
+        .btn-success:hover {
+            background: #107b59;
+            border-color: #107b59;
+        }
+
+        .report-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .list-group-item {
+            border-color: var(--border);
+            padding: 12px 14px;
+            color: #35425c;
+        }
+
+        .recommendation-item, .mini-panel, .chart-panel {
+            background: #fff;
+            border: 1px solid var(--border) !important;
+            border-radius: 14px !important;
+        }
+
+        .recommendation-item { padding: 17px !important; }
+        .mini-panel { padding: 17px; height: 100%; }
+        .chart-panel { padding: 18px; height: 100%; }
+
+        .table {
+            --bs-table-bg: transparent;
+            color: #35425c;
+            vertical-align: middle;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f4f7fc;
+            color: #52617c;
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .45px;
+            font-weight: 750;
+            border-bottom: 1px solid #e5eaf2;
+            white-space: nowrap;
+        }
+
+        .table td, .table th {
+            padding: 11px 13px;
+            border-color: #edf0f5;
+        }
+
+        .table-striped>tbody>tr:nth-of-type(odd)>* {
+            --bs-table-accent-bg: #fafbfe;
+        }
+
+        .table-hover>tbody>tr:hover>* {
+            --bs-table-accent-bg: #f4f7ff;
+        }
+
+        .table-responsive { border-radius: 11px; }
+
+        .badge {
+            border-radius: 7px;
+            padding: 7px 9px;
+            font-weight: 700;
+        }
+
+        #answerBox {
+            min-height: 58px;
+            border: 1px solid #dce7ff;
+            border-radius: 12px;
+            background: #f3f7ff;
+            color: #31466f;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            padding: 15px 17px;
+        }
+
+        canvas { max-height: 390px; }
+        #businessChart { max-height: 440px; }
+
+        .text-muted { color: var(--muted) !important; }
+        .alert { border-radius: 12px; }
+        .section-spacer { margin-top: 22px; }
+
+        footer {
+            color: #8490a5;
+            text-align: center;
+            font-size: .82rem;
+            padding: 0 15px 28px;
+        }
+
+        @media (max-width: 767px) {
+            .main-container { margin-top: 25px; }
+            .navbar { min-height: 64px; }
+            .report-actions { justify-content: stretch; }
+            .report-actions .btn { flex: 1 1 100%; }
+            .upload-card, .result-card { border-radius: 14px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <span class="brand-mark">BI</span>
+            AI Business Intelligence Assistant
+        </a>
+    </div>
+</nav>
+
+<div class="container main-container">
+
+    <div class="welcome-panel">
+        <div>
+            <div class="eyebrow">Business intelligence workspace</div>
+            <h2>Business Analytics Dashboard</h2>
+            <p>Turn your business data into clear insights and smarter decisions.</p>
+        </div>
+    </div>
+
+    <div class="upload-card">
+        <div class="upload-heading">
+            <div class="upload-icon">↑</div>
+            <div>
+                <h4>Upload Business Dataset</h4>
+                <p class="section-description">Import a CSV or Excel file to generate your business analysis.</p>
+            </div>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="file" class="form-label">Select Dataset</label>
+                <input type="file" name="file" id="file" class="form-control" accept=".csv,.xlsx,.xls" required>
+                <div class="form-text">Supported formats: CSV, XLSX and XLS.</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Analyze Data <span class="ms-1">→</span></button>
+        </form>
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger mt-4">{{ error }}</div>
+    {% endif %}
+
+    {% if preview %}
+
+    <div class="report-actions">
+        <button type="button" class="btn btn-success" onclick="downloadBusinessReport()">↓ Download PDF Report</button>
+        <button type="button" class="btn btn-primary" onclick="downloadExcelReport()">↓ Download Excel Report</button>
+    </div>
+
+    <div class="result-card">
+        <h4>Dataset Overview</h4>
+        <p class="section-description">A quick snapshot of the uploaded dataset.</p>
+        <div class="row mt-3">
+            <div class="col-md-6 mb-3">
+                <div class="stat-card">
+                    <p>Total Rows</p>
+                    <div class="stat-number">{{ rows }}</div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="stat-card">
+                    <p>Total Columns</p>
+                    <div class="stat-number">{{ columns }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-card">
+        <h4>Business KPIs</h4>
+        <p class="section-description">Key business performance metrics calculated from your dataset.</p>
+        <div class="row mt-3">
+            <div class="col-lg-3 col-md-6 mb-3"><div class="stat-card"><p>Total Sales</p><div class="stat-number">{{ total_sales|floatformat:2 }}</div></div></div>
+            <div class="col-lg-3 col-md-6 mb-3"><div class="stat-card"><p>Total Profit</p><div class="stat-number">{{ total_profit|floatformat:2 }}</div></div></div>
+            <div class="col-lg-3 col-md-6 mb-3"><div class="stat-card"><p>Average Sales</p><div class="stat-number">{{ average_order_value|floatformat:2 }}</div></div></div>
+            <div class="col-lg-3 col-md-6 mb-3"><div class="stat-card"><p>Profit Margin</p><div class="stat-number">{{ profit_margin|floatformat:2 }}%</div></div></div>
+        </div>
+        {% if not total_sales and not total_profit %}
+            <p class="text-muted small mb-0">Sales or Profit columns were not found, or their values are zero.</p>
+        {% endif %}
+    </div>
+
+    <div class="result-card">
+        <h4>Automatic Business Insights</h4>
+        <p class="section-description">Observations generated automatically from your uploaded dataset.</p>
+        {% if business_insights %}
+            <ul class="list-group list-group-flush mt-3">
+                {% for insight in business_insights %}
+                    <li class="list-group-item"><span class="text-primary fw-bold me-2">•</span>{{ insight }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="alert alert-info mt-3 mb-0">Not enough suitable data was found to generate business insights.</div>
+        {% endif %}
+    </div>
+
+    <div class="result-card">
+        <h4>Business Recommendations</h4>
+        <p class="section-description">Actionable suggestions generated from your uploaded business data.</p>
+        {% if recommendations %}
+            {% for item in recommendations %}
+                <div class="recommendation-item mb-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h5 class="text-primary mb-2">{{ item.title }}</h5>
+                        {% if item.priority == "High" %}
+                            <span class="badge bg-danger">{{ item.priority }} Priority</span>
+                        {% elif item.priority == "Medium" %}
+                            <span class="badge bg-warning text-dark">{{ item.priority }} Priority</span>
+                        {% else %}
+                            <span class="badge bg-success">{{ item.priority }} Priority</span>
+                        {% endif %}
+                    </div>
+                    <p class="mb-0">{{ item.message }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">No recommendations are available for this dataset.</div>
+        {% endif %}
+    </div>
+
+    <div class="result-card">
+        <h4>Ask Your Data – Business Analyst</h4>
+        <p class="section-description">Ask questions about your uploaded business dataset and get AI-powered answers.</p>
+
+        <div class="input-group mt-3">
+            <input type="text" id="dataQuestion" class="form-control" placeholder="Example: Which region generated the highest sales?">
+            <button type="button" class="btn btn-primary" onclick="askYourData()">Ask</button>
+        </div>
+
+        <div class="mt-3">
+            <p class="mb-2 fw-bold">Try asking:</p>
+            <button class="btn btn-sm btn-outline-primary me-2 mb-2" onclick="setQuestion('What is the total sales?')">Total Sales</button>
+            <button class="btn btn-sm btn-outline-primary me-2 mb-2" onclick="setQuestion('Which region generated the highest sales?')">Best Region</button>
+            <button class="btn btn-sm btn-outline-primary me-2 mb-2" onclick="setQuestion('Which product generated the highest profit?')">Best Product</button>
+            <button class="btn btn-sm btn-outline-primary me-2 mb-2" onclick="setQuestion('What is the average sales?')">Average Sales</button>
+            <button class="btn btn-sm btn-outline-primary me-2 mb-2" onclick="setQuestion('Which category generated the lowest profit?')">Lowest Profit Category</button>
+        </div>
+
+        <div id="answerBox" class="alert alert-info mt-3 mb-0">Your answers will appear here.</div>
+    </div>
+
+    <div class="result-card">
+        <h4>Top 5 Business Performers</h4>
+        <p class="section-description">Best-performing products, categories, and regions in your dataset.</p>
+        <div class="row mt-3">
+            <div class="col-lg-4 mb-3">
+                <div class="mini-panel">
+                    <h5 class="text-primary">Top Products by Sales</h5>
+                    {% if top_products %}
+                        <div class="table-responsive mt-3">
+                            <table class="table table-sm table-striped">
+                                <thead><tr><th>Product</th><th>Sales</th></tr></thead>
+                                <tbody>
+                                    {% for item in top_products %}
+                                        <tr><td>{{ item.product }}</td><td>{{ item.sales|floatformat:2 }}</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Product sales data is unavailable.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-3">
+                <div class="mini-panel">
+                    <h5 class="text-primary">Top Categories by Profit</h5>
+                    {% if top_categories %}
+                        <div class="table-responsive mt-3">
+                            <table class="table table-sm table-striped">
+                                <thead><tr><th>Category</th><th>Profit</th></tr></thead>
+                                <tbody>
+                                    {% for item in top_categories %}
+                                        <tr><td>{{ item.category }}</td><td>{{ item.profit|floatformat:2 }}</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Category profit data is unavailable.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-3">
+                <div class="mini-panel">
+                    <h5 class="text-primary">Best Region by Sales</h5>
+                    {% if best_region %}
+                        <div class="stat-card mt-3">
+                            <p>Highest Sales Region</p>
+                            <div class="stat-number">{{ best_region }}</div>
+                            <p class="mt-2 mb-0">Sales: {{ best_region_sales|floatformat:2 }}</p>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Region sales data is unavailable.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-card">
+        <h4>Column Names</h4>
+        <ul class="list-group mt-3">
+            {% for column in column_names %}
+                <li class="list-group-item">{{ column }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="result-card">
+        <h4>Sample Data Preview</h4>
+        <p class="section-description">Showing the first 5 records.</p>
+        <div class="table-responsive mt-3">{{ preview|safe }}</div>
+    </div>
+
+    <div class="result-card">
+        <h4>Data Quality Analysis</h4>
+        <div class="row mt-3">
+            <div class="col-md-6 mb-3"><div class="stat-card"><p>Total Missing Values</p><div class="stat-number">{{ total_missing }}</div></div></div>
+            <div class="col-md-6 mb-3"><div class="stat-card"><p>Duplicate Rows</p><div class="stat-number">{{ duplicates }}</div></div></div>
+        </div>
+        <h4 class="mt-4">Missing Values by Column</h4>
+        <div class="table-responsive mt-3">
+            <table class="table table-bordered table-striped">
+                <thead><tr><th>Column Name</th><th>Missing Values</th></tr></thead>
+                <tbody>
+                    {% for column, count in missing_values.items %}
+                        <tr><td>{{ column }}</td><td>{{ count }}</td></tr>
+                    {% empty %}
+                        <tr><td colspan="2">No missing values found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="result-card">
+        <h4>Numerical Summary</h4>
+        <p class="section-description">Statistical information about numerical columns.</p>
+        <div class="table-responsive mt-3">{{ summary|safe }}</div>
+    </div>
+
+    {% if has_monthly_trends %}
+    <div class="result-card">
+        <h4>Monthly Sales &amp; Profit Trend Analysis</h4>
+        <p class="section-description">Track how your business sales and profits change over time.</p>
+        <div class="row mt-4">
+            {% if monthly_sales_trend %}
+            <div class="col-lg-6 mb-4">
+                <div class="chart-panel">
+                    <h5 class="text-primary mb-3">Monthly Sales Trend</h5>
+                    <canvas id="monthlySalesChart"></canvas>
+                </div>
+            </div>
+            {% endif %}
+            {% if monthly_profit_trend %}
+            <div class="col-lg-6 mb-4">
+                <div class="chart-panel">
+                    <h5 class="text-primary mb-3">Monthly Profit Trend</h5>
+                    <canvas id="monthlyProfitChart"></canvas>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if monthly_growth_data %}
+    <div class="result-card">
+        <h4>Month-over-Month Growth Analysis</h4>
+        <p class="section-description">Compare monthly sales and profit performance with the previous month.</p>
+        <div class="table-responsive mt-4">
+            <table class="table table-bordered table-hover text-center">
+                <thead class="table-light">
+                    <tr><th>Month</th><th>Sales</th><th>Sales Growth</th><th>Profit</th><th>Profit Growth</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in monthly_growth_data %}
+                    <tr>
+                        <td class="fw-bold">{{ item.month }}</td>
+                        <td>{% if item.sales != None %}{{ item.sales|floatformat:2 }}{% else %}—{% endif %}</td>
+                        <td>
+                            {% if item.sales_growth != None %}
+                                {% if item.sales_growth > 0 %}
+                                    <span class="text-success fw-bold">↑ {{ item.sales_growth }}%</span>
+                                {% elif item.sales_growth < 0 %}
+                                    <span class="text-danger fw-bold">↓ {{ item.sales_growth }}%</span>
+                                {% else %}
+                                    <span class="text-muted">0%</span>
+                                {% endif %}
+                            {% else %}—{% endif %}
+                        </td>
+                        <td>{% if item.profit != None %}{{ item.profit|floatformat:2 }}{% else %}—{% endif %}</td>
+                        <td>
+                            {% if item.profit_growth != None %}
+                                {% if item.profit_growth > 0 %}
+                                    <span class="text-success fw-bold">↑ {{ item.profit_growth }}%</span>
+                                {% elif item.profit_growth < 0 %}
+                                    <span class="text-danger fw-bold">↓ {{ item.profit_growth }}%</span>
+                                {% else %}
+                                    <span class="text-muted">0%</span>
+                                {% endif %}
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="text-muted small mb-0">Note: The first month has no previous month for comparison. Growth is also unavailable when the previous month's value is zero.</p>
+    </div>
+    {% endif %}
+
+    {% if categorical_columns and numeric_columns %}
+    <div class="result-card">
+        <h4>Interactive Business Analysis</h4>
+        <p class="section-description">Select columns to explore and visualize your business data.</p>
+        <div class="row mt-3">
+            <div class="col-md-4 mb-3">
+                <label for="categorySelect" class="form-label">Category Column</label>
+                <select id="categorySelect" class="form-select">
+                    {% for column in categorical_columns %}
+                        <option value="{{ column }}">{{ column }}</option>
+                    {% endfor %}
+                    {% if date_column %}
+                        <option value="__month__">Month</option>
+                    {% endif %}
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="valueSelect" class="form-label">Numerical Column</label>
+                <select id="valueSelect" class="form-select">
+                    {% for column in numeric_columns %}
+                        <option value="{{ column }}">{{ column }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="chartTypeSelect" class="form-label">Chart Type</label>
+                <select id="chartTypeSelect" class="form-select">
+                    <option value="bar">Bar Chart</option>
+                    <option value="line">Line Chart</option>
+                    <option value="pie">Pie Chart</option>
+                    <option value="doughnut">Doughnut Chart</option>
+                </select>
+            </div>
+        </div>
+        <div class="chart-panel mt-3">
+            <canvas id="businessChart"></canvas>
+        </div>
+    </div>
+    {% else %}
+        <div class="alert alert-warning mt-4">Your dataset needs at least one text column and one numerical column to generate a chart.</div>
+    {% endif %}
+
+    {{ dataset_data|json_script:"dataset-data" }}
+    {{ date_column|json_script:"date-column" }}
+    {{ ask_dataset_data|json_script:"ask-dataset-data" }}
+    {{ excel_report_data|json_script:"excel-report-data" }}
+    {{ monthly_trend_labels|json_script:"monthly-trend-labels" }}
+    {{ monthly_sales_trend|json_script:"monthly-sales-trend" }}
+    {{ monthly_profit_trend|json_script:"monthly-profit-trend" }}
+
+    {% endif %}
+</div>
+
+<footer>AI Business Intelligence Assistant · Business insights made clearer</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<script>
+const chartCanvas = document.getElementById("businessChart");
+
+if (chartCanvas) {
+    const datasetElement = document.getElementById("dataset-data");
+    const dataset = JSON.parse(datasetElement.textContent);
+    const categorySelect = document.getElementById("categorySelect");
+    const valueSelect = document.getElementById("valueSelect");
+    const chartTypeSelect = document.getElementById("chartTypeSelect");
+    let businessChart = null;
+
+    function updateBusinessChart() {
+        const categoryColumn = categorySelect.value;
+        const valueColumn = valueSelect.value;
+        const chartType = chartTypeSelect.value;
+        const isMonth = categoryColumn === "__month__";
+        const dateColumn = isMonth
+            ? JSON.parse(document.getElementById("date-column").textContent)
+            : null;
+        const totals = {};
+
+        dataset.forEach(function(row) {
+            let category = row[categoryColumn];
+            const value = row[valueColumn];
+
+            if (isMonth) {
+                const dateValue = String(row[dateColumn]);
+                let year;
+                let month;
+
+                const match = dateValue.match(/^(\d{4})[-/](\d{1,2})/);
+
+                if (match) {
+                    year = Number(match[1]);
+                    month = Number(match[2]);
+                } else {
+                    const parsedDate = new Date(dateValue);
+                    if (isNaN(parsedDate.getTime())) return;
+                    year = parsedDate.getFullYear();
+                    month = parsedDate.getMonth() + 1;
+                }
+
+                if (month < 1 || month > 12) return;
+                category = year + "-" + String(month).padStart(2, "0");
+            }
+
+            if (category === null || category === undefined ||
+                value === null || value === undefined) return;
+
+            const numberValue = Number(value);
+            if (!Number.isFinite(numberValue)) return;
+
+            const categoryName = String(category);
+            if (!(categoryName in totals)) totals[categoryName] = 0;
+            totals[categoryName] += numberValue;
+        });
+
+        const sortedData = Object.entries(totals);
+
+        if (isMonth) {
+            sortedData.sort((a, b) => a[0].localeCompare(b[0]));
+        } else {
+            sortedData.sort((a, b) => b[1] - a[1]);
+            sortedData.splice(10);
+        }
+
+        const labels = sortedData.map(item => {
+            if (isMonth) {
+                const parts = item[0].split("-");
+                const monthName = new Date(
+                    Number(parts[0]), Number(parts[1]) - 1, 1
+                ).toLocaleString("en-US", { month: "long" });
+
+                return monthName + " " + parts[0];
+            }
+
+            return item[0];
+        });
+
+        const values = sortedData.map(item => item[1]);
+
+        if (businessChart) businessChart.destroy();
+
+        businessChart = new Chart(chartCanvas, {
+            type: chartType,
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Total " + valueColumn,
+                    data: values,
+                    borderWidth: 2,
+                    backgroundColor: [
+                        "#4169e1", "#10b981", "#f59e0b", "#ef4444",
+                        "#8b5cf6", "#06b6d4", "#f97316", "#84cc16",
+                        "#ec4899", "#64748b"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: valueColumn + " by " + categoryColumn,
+                        font: { size: 15, weight: "600" },
+                        padding: { bottom: 20 }
+                    },
+                    legend: {
+                        labels: {
+                            usePointStyle: true,
+                            boxWidth: 8
+                        }
+                    }
+                },
+                scales: (chartType === "pie" || chartType === "doughnut")
+                    ? {}
+                    : {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: "#edf0f5" }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+            }
+        });
+    }
+
+    categorySelect.addEventListener("change", updateBusinessChart);
+    valueSelect.addEventListener("change", updateBusinessChart);
+    chartTypeSelect.addEventListener("change", updateBusinessChart);
+
+    updateBusinessChart();
+}
+</script>
+
+<script>
+const monthlyLabelsElement = document.getElementById("monthly-trend-labels");
+
+if (monthlyLabelsElement) {
+    const monthlyLabels = JSON.parse(monthlyLabelsElement.textContent);
+    const monthlySales = JSON.parse(
+        document.getElementById("monthly-sales-trend").textContent
+    );
+    const monthlyProfit = JSON.parse(
+        document.getElementById("monthly-profit-trend").textContent
+    );
+
+    const salesCanvas = document.getElementById("monthlySalesChart");
+
+    if (salesCanvas) {
+        new Chart(salesCanvas, {
+            type: "line",
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: "Monthly Sales",
+                    data: monthlySales,
+                    borderColor: "#4169e1",
+                    backgroundColor: "rgba(65, 105, 225, 0.12)",
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: "#edf0f5" }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+
+    const profitCanvas = document.getElementById("monthlyProfitChart");
+
+    if (profitCanvas) {
+        new Chart(profitCanvas, {
+            type: "line",
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: "Monthly Profit",
+                    data: monthlyProfit,
+                    borderColor: "#10a879",
+                    backgroundColor: "rgba(16, 168, 121, 0.12)",
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: "#edf0f5" }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+}
+</script>
+
+<script>
+function downloadBusinessReport() {
+    if (!window.jspdf) {
+        alert("PDF library is not loaded. Please refresh the page.");
+        return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const margin = 15;
+    const usableWidth = pageWidth - margin * 2;
+
+    let y = 20;
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(20);
+    pdf.text(
+        "Business Analysis Report",
+        pageWidth / 2,
+        y,
+        { align: "center" }
+    );
+
+    y += 10;
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(10);
+
+    pdf.text(
+        "AI Business Intelligence Assistant",
+        pageWidth / 2,
+        y,
+        { align: "center" }
+    );
+
+    y += 8;
+
+    pdf.text(
+        "Generated: " + new Date().toLocaleString(),
+        pageWidth / 2,
+        y,
+        { align: "center" }
+    );
+
+    y += 10;
+
+    pdf.setDrawColor(100, 100, 100);
+    pdf.line(margin, y, pageWidth - margin, y);
+
+    y += 8;
+
+    const sections = document.querySelectorAll(".result-card");
+
+    sections.forEach(function(section) {
+        const heading = section.querySelector("h4");
+
+        const title = heading
+            ? heading.innerText.trim()
+            : "Analysis";
+
+        let content = section.innerText.trim();
+
+        if (heading) {
+            content = content.replace(title, "").trim();
+        }
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(13);
+
+        if (y > pageHeight - 30) {
+            pdf.addPage();
+            y = 20;
+        }
+
+        pdf.text(title, margin, y);
+        y += 7;
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9);
+
+        const lines = pdf.splitTextToSize(content, usableWidth);
+
+        lines.forEach(function(line) {
+            if (y > pageHeight - 15) {
+                pdf.addPage();
+                y = 20;
+            }
+
+            pdf.text(line, margin, y);
+            y += 5;
+        });
+
+        y += 5;
+
+        if (y < pageHeight - 15) {
+            pdf.setDrawColor(220, 220, 220);
+            pdf.line(margin, y, pageWidth - margin, y);
+            y += 7;
+        }
+    });
+
+    const totalPages = pdf.getNumberOfPages();
+
+    for (let page = 1; page <= totalPages; page++) {
+        pdf.setPage(page);
+        pdf.setFontSize(9);
+        pdf.setFont("helvetica", "normal");
+
+        pdf.text(
+            "Page " + page + " of " + totalPages,
+            pageWidth / 2,
+            pageHeight - 8,
+            { align: "center" }
+        );
+    }
+
+    pdf.save("Business_Analysis_Report.pdf");
+}
+</script>
+
+<script>
+function downloadExcelReport() {
+    if (!window.XLSX) {
+        alert("Excel library is not loaded. Please refresh the page.");
+        return;
+    }
+
+    const reportElement = document.getElementById("excel-report-data");
+
+    if (!reportElement) {
+        alert("Report data not found. Please upload your dataset again.");
+        return;
+    }
+
+    const report = JSON.parse(reportElement.textContent);
+    const workbook = XLSX.utils.book_new();
+
+    const sheets = [
+        ["Original Dataset", report.dataset],
+        ["KPI Summary", report.kpis],
+        ["Missing Values", report.missing],
+        ["Statistical Summary", report.statistics],
+        ["Top Products", report.products],
+        ["Top Categories", report.categories],
+        ["Business Insights", report.insights],
+        ["Recommendations", report.recommendations]
+    ];
+
+    sheets.forEach(function(item) {
+        const sheetName = item[0];
+        const rows = item[1] || [];
+
+        let worksheet;
+
+        if (rows.length > 0) {
+            worksheet = XLSX.utils.json_to_sheet(rows);
+        } else {
+            worksheet = XLSX.utils.aoa_to_sheet([
+                ["No data available"]
+            ]);
+        }
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            worksheet,
+            sheetName
+        );
+    });
+
+    XLSX.writeFile(workbook, "Business_Analysis_Report.xlsx");
+}
+</script>
+
+<script>
+function getCSRFToken() {
+    const csrfInput = document.querySelector(
+        '[name=csrfmiddlewaretoken]'
+    );
+
+    return csrfInput ? csrfInput.value : "";
+}
+
+async function askYourData() {
+    const questionInput = document.getElementById("dataQuestion");
+    const answerBox = document.getElementById("answerBox");
+
+    const askButton = document.querySelector(
+        'button[onclick="askYourData()"]'
+    );
+
+    const question = questionInput.value.trim();
+
+    if (!question) {
+        answerBox.textContent = "Please enter a question about your dataset.";
+        return;
+    }
+
+    answerBox.textContent =
+        "Analyzing your data with Gemini AI... Please wait.";
+
+    if (askButton) {
+        askButton.disabled = true;
+        askButton.textContent = "Analyzing...";
+    }
+
+    try {
+        const response = await fetch("/ask-data/", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCSRFToken()
+            },
+
+            body: JSON.stringify({
+                question: question
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.error || "Unable to generate an answer."
+            );
+        }
+
+        answerBox.textContent = result.answer;
+
+    } catch (error) {
+        answerBox.textContent = "Error: " + error.message;
+
+        console.error("Ask Your Data Error:", error);
+
+    } finally {
+        if (askButton) {
+            askButton.disabled = false;
+            askButton.textContent = "Ask";
+        }
+    }
+}
+
+// Suggested question buttons
+function setQuestion(question) {
+    const questionInput = document.getElementById("dataQuestion");
+
+    questionInput.value = question;
+
+    askYourData();
+}
+
+// Press Enter to ask a question
+document.addEventListener("DOMContentLoaded", function() {
+    const questionInput = document.getElementById("dataQuestion");
+
+    if (questionInput) {
+        questionInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                askYourData();
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>

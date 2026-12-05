@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Django
+*.log
+db.sqlite3
+staticfiles/
+media/
+
+# Local data and generated vector indexes
+user_datasets/
+faiss_indexes/
+
+# Environment and secrets
+.env
+*.env
+!.env.example
+config/.env
+
+# Local editor and automation files
+.vscode/
+.idea/
+.local/
