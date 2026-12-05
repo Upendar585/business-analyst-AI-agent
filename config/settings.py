@@ -3,30 +3,41 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+import dj_database_url
 
-# Build paths inside the project
+# BASE DIRECTORY
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load local development values from config/.env. Production should provide
-# environment variables through the hosting platform instead.
+# Load local environment variables
 load_dotenv(BASE_DIR / 'config' / '.env')
 
 
 # SECURITY SETTINGS
 
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-local-development-only')
+SECRET_KEY = os.getenv(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-local-development-only'
+)
 
-DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() in {'1', 'true', 'yes'}
+DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() in {
+    '1', 'true', 'yes'
+}
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    for host in os.getenv(
+        'DJANGO_ALLOWED_HOSTS',
+        '127.0.0.1,localhost'
+    ).split(',')
     if host.strip()
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
-    for origin in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',')
+    for origin in os.getenv(
+        'DJANGO_CSRF_TRUSTED_ORIGINS',
+        ''
+    ).split(',')
     if origin.strip()
 ]
 
@@ -44,7 +55,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
     'dashboard',
 ]
 
@@ -88,20 +98,18 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 # DATABASE CONFIGURATION
-# Use SQLite locally by default. Set DB_ENGINE and the MYSQL_* variables in
-# production when deploying with MySQL.
-DB_ENGINE = os.getenv('DB_ENGINE', 'django.db.backends.sqlite3')
+# Render PostgreSQL when DATABASE_URL is provided.
+# Local development uses SQLite by default.
 
-if DB_ENGINE == 'django.db.backends.mysql':
+DATABASE_URL = os.getenv('DATABASE_URL')
+
+if DATABASE_URL:
     DATABASES = {
-        'default': {
-            'ENGINE': DB_ENGINE,
-            'NAME': os.getenv('MYSQL_DATABASE', 'business_analytics_db'),
-            'USER': os.getenv('MYSQL_USER', 'root'),
-            'PASSWORD': os.getenv('MYSQL_PASSWORD', ''),
-            'HOST': os.getenv('MYSQL_HOST', 'localhost'),
-            'PORT': os.getenv('MYSQL_PORT', '3306'),
-        }
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=True
+        )
     }
 else:
     DATABASES = {
@@ -144,7 +152,9 @@ USE_TZ = True
 # STATIC FILES
 
 STATIC_URL = 'static/'
+
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 STORAGES = {
     'default': {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
@@ -158,6 +168,15 @@ STORAGES = {
 # EMAIL CONFIGURATION
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
+# RENDER HTTPS CONFIGURATION
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # DEFAULT PRIMARY KEY
